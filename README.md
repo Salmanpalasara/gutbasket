@@ -161,9 +161,3 @@ Built with **Python, Django 5, SQLite, HTML/CSS, JavaScript, and Bootstrap 5**.
   - `awb` (`db_index=True` → fast courier tracking lookup)
   - `(status, created_at)` composite index for the `shipped` > 7 days delayed-order flag query.
 
----
-
-## What I Would Do Next With Another Week
-1. **LLM-as-a-Judge Automated Eval:** Add a script scoring Part B outputs automatically against `eval/expected.md` alongside human review, and add semantic embedding fallback for unseen Hinglish phrasing.
-2. **Live Courier Webhook Sync (Part C):** Replace static `orders.csv` timestamps with a real `shipped_at` timestamp and periodic Delhivery/BlueDart status polling so delay flags reflect transit time rather than order creation time.
-3. **Persistent Cache & Rate Limiting:** Move Part B's in-memory cache to Redis/SQLite with semantic similarity matching and add response streaming to the support UI.
