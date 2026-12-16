@@ -1,0 +1,23 @@
+{
+  "markets": {
+    "IN": {
+      "currency": "INR",
+      "currency_symbol": "₹",
+      "languages": ["en", "hi-en"],
+      "kb_dir": "kb/in",
+      "delivery_sla_days": "3-7 business days",
+      "free_shipping_threshold": 499,
+      "support_channel": "support@dailybrew.in"
+    },
+    "AE_DUBAI": {
+      "currency": "AED",
+      "currency_symbol": "AED ",
+      "languages": ["en", "ar"],
+      "kb_dir": "kb/dubai",
+      "delivery_sla_days": "1-2 business days (same-day in Dubai before 2 PM)",
+      "free_shipping_threshold": 100,
+      "support_channel": "dubai-support@dailybrew.ae",
+      "reply_language_instruction": "Respond in the same language as the customer (English or Arabic)."
+    }
+  }
+}

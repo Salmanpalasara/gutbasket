@@ -1,0 +1,27 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,9876500011,2026-12-10T15:20:00,email,Still waiting for my packed Instant Coffee order DB10233!,open
+T504,9848605268,2026-12-08T06:00:00,whatsapp,"Order placed days ago, still showing packed. Update please.",open
+T505,9899600766,2026-12-11T04:00:00,whatsapp,"Hi, when will my order be dispatched?",open
+T506,9858181396,2026-12-10T02:00:00,whatsapp,Can I change my delivery address before it ships?,open
+T507,9845652586,2026-12-11T23:00:00,whatsapp,"Order placed days ago, still showing packed. Update please.",open
+T508,9830261159,2026-12-11T21:00:00,email,"Hi, when will my order be dispatched?",closed
+T509,9881688860,2026-12-09T07:00:00,whatsapp,"My coffee hasn't arrived yet, please check with courier.",open
+T510,9891378577,2026-12-09T03:00:00,email,"My coffee hasn't arrived yet, please check with courier.",open
+T511,9816789850,2026-12-06T07:00:00,whatsapp,Where is my order? Tracking hasn't moved.,open
+T512,9884674816,2026-12-10T23:00:00,whatsapp,"AWB shows in transit for days, urgent update needed!",open
+T513,9871315464,2026-12-09T00:00:00,email,"AWB shows in transit for days, urgent update needed!",closed
+T514,9876500022,2026-12-12T04:00:00,email,App says delivered but I didn't receive the package.,open
+T515,9835487660,2026-12-09T00:00:00,whatsapp,One bottle in my cold brew pack was leaking on delivery.,open
+T516,9879782527,2026-12-09T08:00:00,web_chat,One bottle in my cold brew pack was leaking on delivery.,open
+T517,9850484137,2026-12-11T08:00:00,web_chat,One bottle in my cold brew pack was leaking on delivery.,open
+T518,9873013961,2026-12-07T22:00:00,whatsapp,App says delivered but I didn't receive the package.,closed
+T519,9820075036,2026-12-06T00:00:00,email,"Order was returned to origin, when do I get my refund?",open
+T520,9897139443,2026-12-08T02:00:00,whatsapp,Courier never called and marked it returned. Please resend or refund.,open
+T521,9834166826,2026-12-05T22:00:00,whatsapp,"Order was returned to origin, when do I get my refund?",open
+T522,9815512205,2026-12-10T00:00:00,whatsapp,"Order was returned to origin, when do I get my refund?",open
+T523,9816086345,2026-12-08T02:00:00,whatsapp,Courier never called and marked it returned. Please resend or refund.,closed
+T524,9848605268,2026-12-12T07:00:00,whatsapp,Following up again — please respond ASAP!,open
+T525,9881688860,2026-12-11T02:00:00,whatsapp,Following up again — please respond ASAP!,open
+T526,9820075036,2026-12-11T13:00:00,whatsapp,Following up again — please respond ASAP!,open

@@ -1,0 +1,3 @@
+id: kb-010
+topic: caffeine
+text: Daily Brew Medium Roast Coffee Beans yield roughly 95–110 mg of caffeine per 240 ml brewed cup, depending on grind size and brew time. We do not currently sell decaf coffee.

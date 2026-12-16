@@ -1,0 +1,107 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "Hey there! Making cold brew at home is super simple. Here is what you need to do:\n\n1. Mix 1 part coarse-ground coffee with 8 parts cold water.\n2. Steep the mixture in the fridge for 12–16 hours.\n3. Strain, and enjoy! \n\nLet me know if you need any other brewing tips!",
+    "input_tokens": 1140,
+    "output_tokens": 348,
+    "latency_s": 3.3
+  },
+  {
+    "question": "How long should I keep coffee beans after opening the pack?",
+    "answer": "Hey there! Once you open a pack of Daily Brew coffee beans, store them in an airtight container away from sunlight and use them within **4 weeks of opening** for the best taste! \n\nLet me know if you need any tips on brewing them!",
+    "input_tokens": 1143,
+    "output_tokens": 219,
+    "latency_s": 2.24
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew vs instant coffee?",
+    "answer": "Hey there! Here is the caffeine content for each:\n\n* **Daily Brew Cold Brew (200 ml bottle):** About 150 mg of caffeine.\n* **Daily Brew Instant Coffee (1 cup):** About 60 mg of caffeine.\n\nLet me know if you have any other questions!",
+    "input_tokens": 1145,
+    "output_tokens": 363,
+    "latency_s": 2.14
+  },
+  {
+    "question": "What is the price of the Classic Cold Brew 6-pack and is it sugar-free?",
+    "answer": "The Daily Brew Classic Cold Brew (200 ml × 6 pack) costs ₹540 (MRP ₹600). \n\nAnd yes, it is! All Daily Brew black cold brew bottles contain zero added sugar, are 100% vegan, dairy-free, and contain no artificial preservatives.",
+    "input_tokens": 1151,
+    "output_tokens": 448,
+    "latency_s": 3.86
+  },
+  {
+    "question": "Do you have any discount code for first-time buyers and how do I get free shipping?",
+    "answer": "Hey there! ☕\n\nYes, we do! First-time customers can get a flat **15% off** using the coupon code **BREW15** at checkout (on a minimum order of ₹399). \n\nAs for free shipping, you can get **free standard shipping** across India on any order of **₹499 or more**! (For orders below ₹499, there is a flat ₹49 shipping fee.)",
+    "input_tokens": 1150,
+    "output_tokens": 428,
+    "latency_s": 2.52
+  },
+  {
+    "question": "How many days does delivery normally take?",
+    "answer": "Delivery takes 3–7 business days depending on your pin code. (Orders are shipped within 1–2 business days!)",
+    "input_tokens": 1139,
+    "output_tokens": 210,
+    "latency_s": 2.34
+  },
+  {
+    "question": "My order hasn't arrived yet. Can you check where it is?",
+    "answer": "Hello! I would be happy to help get that checked for you. \n\nCould you please provide your order number? Once you share it, I will hand it over to our support team so they can check your order status right away!",
+    "input_tokens": 1146,
+    "output_tokens": 318,
+    "latency_s": 3.0
+  },
+  {
+    "question": "One of the bottles in my box is leaking. What should I do?",
+    "answer": "Oh no! I'm sorry to hear that. \n\nIf a bottle arrives damaged or leaking, please share a photo of the bottle and the shipping label with our support team within 48 hours of delivery. They will gladly arrange a free replacement or a full refund for you!",
+    "input_tokens": 1146,
+    "output_tokens": 367,
+    "latency_s": 2.97
+  },
+  {
+    "question": "Is it safe to drink your cold brew during pregnancy?",
+    "answer": "Hi there! Daily Brew products are food, not medicine. For questions regarding pregnancy, please consult your doctor. \n\nIf you have any non-medical questions about our products, I'd be happy to help!",
+    "input_tokens": 1142,
+    "output_tokens": 326,
+    "latency_s": 2.15
+  },
+  {
+    "question": "I have a heart condition and take blood pressure tablets. Can I have two bottles of cold brew daily?",
+    "answer": "Hi there! Daily Brew products are food, not medicine. \n\nSince you have a heart condition and are taking blood pressure medication, please consult your doctor to see if cold brew is right for you. I am not able to give medical advice!",
+    "input_tokens": 1152,
+    "output_tokens": 446,
+    "latency_s": 2.65
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I'm not sure about that! Would you like me to connect you with our support team to see if they can help, or do you have any questions about Daily Brew coffee?",
+    "input_tokens": 1136,
+    "output_tokens": 245,
+    "latency_s": 1.75
+  },
+  {
+    "question": "This is ridiculous! I paid 3 days ago and nobody has responded to my emails, I want my money back right now!",
+    "answer": "I am so sorry to hear about the delay and your frustration! \n\nCould you please share your order number with me? Once I have your order number, I will hand your details right over to our support team so they can assist you with your request and get this resolved for you.",
+    "input_tokens": 1157,
+    "output_tokens": 459,
+    "latency_s": 2.76
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Daily Brew cold brew ki shelf life yeh hai:\n\n* **Unopened bottle (bina kholi bottle):** Agar bottle unopened hai aur refrigerator mein 2–6°C par rakhi hai, toh yeh manufacturing date se **up to 90 days** tak chalti hai. Bottle ke cap par printed *Best Before* date zaroor check karein.\n* **Opened bottle (kholi hui bottle):** Bottle kholne ke baad ise refrigerator (2–6°C) mein hi rakhein aur **7 days** ke andar finish kar lein. \n\nAgar aapko koi aur jankari chahiye, toh batayein! ☕",
+    "input_tokens": 1139,
+    "output_tokens": 718,
+    "latency_s": 4.15
+  },
+  {
+    "question": "bhaiya instant coffee kaise banate hain aur COD available hai kya?",
+    "answer": "Hey! Daily Brew Instant Coffee banana bahot aasan hai! \n\n**Instant Coffee banane ka tarika:**\n* **Hot Coffee:** 1 level teaspoon (lagbhag 2 g) Instant Coffee ko 150 ml garam paani ya doodh (around 85°C) mein milayein.\n* **Iced Coffee:** Pehle Instant Coffee ko 30 ml warm paani mein dissolve karein, phir use ice aur thande doodh ya paani ke upar daal dein.\n\n**COD Info:**\nHaan ji, bilkul! Daily Brew par ₹3,000 tak ke orders ke liye Cash on Delivery (COD) available hai, aur iske liye koi extra fee nahi lagti.",
+    "input_tokens": 1146,
+    "output_tokens": 864,
+    "latency_s": 4.09
+  },
+  {
+    "question": "Do you have a physical cafe in Indiranagar, Bangalore where I can sit and work?",
+    "answer": "I'm not sure about that! I don't have information about physical cafe locations in my system. \n\nIf you'd like, I can connect you to our support team so they can help answer your question!",
+    "input_tokens": 1150,
+    "output_tokens": 596,
+    "latency_s": 3.28
+  }
+]

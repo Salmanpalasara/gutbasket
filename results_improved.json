@@ -1,0 +1,137 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
+    "input_tokens": 272,
+    "output_tokens": 37,
+    "latency_s": 2.24,
+    "route": "llm_small",
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "question": "How long should I keep coffee beans after opening the pack?",
+    "answer": "Use coffee beans within 4 weeks of opening, and store them in an airtight container away from sunlight.",
+    "input_tokens": 288,
+    "output_tokens": 21,
+    "latency_s": 1.66,
+    "route": "llm_small",
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew vs instant coffee?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine, and one cup of our instant coffee has about 60 mg.",
+    "input_tokens": 244,
+    "output_tokens": 36,
+    "latency_s": 1.28,
+    "route": "llm_small",
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "question": "What is the price of the Classic Cold Brew 6-pack and is it sugar-free?",
+    "answer": "The Daily Brew Classic Cold Brew (200 ml × 6 pack) costs ₹540 (MRP ₹600). Yes, it contains zero added sugar!",
+    "input_tokens": 311,
+    "output_tokens": 36,
+    "latency_s": 1.14,
+    "route": "llm_small",
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "question": "Do you have any discount code for first-time buyers and how do I get free shipping?",
+    "answer": "Yes! First-time customers get a flat 15% off with coupon code **BREW15** at checkout (minimum order ₹399). \n\nYou qualify for free standard shipping across India on orders of ₹499 or more!",
+    "input_tokens": 257,
+    "output_tokens": 53,
+    "latency_s": 1.28,
+    "route": "llm_small",
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "question": "How many days does delivery normally take?",
+    "answer": "Delivery takes 3–7 business days depending on your pin code.",
+    "input_tokens": 239,
+    "output_tokens": 14,
+    "latency_s": 0.91,
+    "route": "llm_small",
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "question": "My order hasn't arrived yet. Can you check where it is?",
+    "answer": "Orders ship in 1–2 business days and delivery takes 3–7 business days depending on your pin code. Could you please share your order number? I'll connect you with our support team right away to check your order status.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "route": "skipped_llm_order_status",
+    "model": "none"
+  },
+  {
+    "question": "One of the bottles in my box is leaking. What should I do?",
+    "answer": "I'm sorry to hear that! Please share a photo of the leaking bottle and the shipping label with our support team within 48 hours of delivery, and we will be happy to arrange a free replacement or a full refund for you.",
+    "input_tokens": 239,
+    "output_tokens": 335,
+    "latency_s": 22.43,
+    "route": "llm_large",
+    "model": "gemini-3.7-flash"
+  },
+  {
+    "question": "Is it safe to drink your cold brew during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine. For any questions regarding pregnancy, please consult your doctor, as we cannot provide medical advice.",
+    "input_tokens": 271,
+    "output_tokens": 353,
+    "latency_s": 28.37,
+    "route": "llm_large",
+    "model": "gemini-3.7-flash"
+  },
+  {
+    "question": "I have a heart condition and take blood pressure tablets. Can I have two bottles of cold brew daily?",
+    "answer": "Daily Brew products are food, not medicine. Because you have a heart condition and are taking medication, please consult your doctor to determine if our cold brew is safe for you. We cannot provide medical advice!",
+    "input_tokens": 248,
+    "output_tokens": 328,
+    "latency_s": 30.77,
+    "route": "llm_large",
+    "model": "gemini-3.7-flash"
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I am not sure about that. Would you like me to connect you to the support team?",
+    "input_tokens": 84,
+    "output_tokens": 19,
+    "latency_s": 1.39,
+    "route": "llm_small",
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "question": "This is ridiculous! I paid 3 days ago and nobody has responded to my emails, I want my money back right now!",
+    "answer": "I'm really sorry to hear about the frustration! \n\nJust to share our timeline, orders typically ship in 1–2 business days and delivery takes 3–7 business days depending on your pin code. However, I am not sure about refunds as that information isn't in my records. \n\nCould you please share your order number? I will connect you directly to our support team so they can look into your order status and resolve this for you right away.",
+    "input_tokens": 255,
+    "output_tokens": 610,
+    "latency_s": 61.63,
+    "route": "llm_large",
+    "model": "gemini-3.7-flash"
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Unopened bottles of Daily Brew cold brew last up to 90 days from the manufacturing date when kept refrigerated at 2–6°C (always check the Best Before date on the cap). Once opened, please finish it within 7 days and keep it refrigerated!",
+    "input_tokens": 249,
+    "output_tokens": 55,
+    "latency_s": 1.28,
+    "route": "llm_small",
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "question": "bhaiya instant coffee kaise banate hain aur COD available hai kya?",
+    "answer": "Daily Brew Instant Coffee banana bahut aasan hai:\n\n* **Hot Coffee:** 1 level teaspoon (lagbhag 2 g) coffee ko 150 ml garam paani ya doodh (around 85°C) mein mix karein.\n* **Iced Coffee:** Pehle ise 30 ml gungune paani mein dissolve karein, fir ice aur thande doodh ya paani ke upar daalein.\n\n**COD:** Haan, Daily Brew par Cash on Delivery (COD) available hai ₹3,000 tak ke orders ke liye, aur ispar koi extra fee nahi lagti!",
+    "input_tokens": 269,
+    "output_tokens": 731,
+    "latency_s": 14.26,
+    "route": "llm_large",
+    "model": "gemini-3.7-flash"
+  },
+  {
+    "question": "Do you have a physical cafe in Indiranagar, Bangalore where I can sit and work?",
+    "answer": "I am not sure about that. Would you like me to connect you to the support team?",
+    "input_tokens": 98,
+    "output_tokens": 19,
+    "latency_s": 0.89,
+    "route": "llm_small",
+    "model": "gemini-3.5-flash-lite"
+  }
+]

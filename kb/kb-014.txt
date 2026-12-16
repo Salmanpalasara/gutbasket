@@ -1,0 +1,3 @@
+id: kb-014
+topic: offers
+text: First-time customers get flat 15% off with coupon code BREW15 at checkout (minimum order ₹399). Only one promo code can be applied per order.

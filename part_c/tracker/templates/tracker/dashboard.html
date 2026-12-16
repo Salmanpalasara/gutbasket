@@ -1,0 +1,351 @@
+{% extends "tracker/base.html" %}
+
+{% block content %}
+<!-- KPI Summary Row -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card p-3">
+      <div class="text-muted small">Total Orders (Indexed SQLite)</div>
+      <div class="kpi-value">{{ total_orders }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card p-3">
+      <div class="text-muted small">Open Support Tickets</div>
+      <div class="kpi-value text-primary" id="open-ticket-counter">{{ open_ticket_count }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card p-3 border-warning">
+      <div class="text-muted small">Flag 1: Delayed (&gt;7d Shipped)</div>
+      <div class="kpi-value text-warning">{{ delayed_count }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card p-3 border-danger">
+      <div class="text-muted small">Flag 2: Multi-Ticket Customers</div>
+      <div class="kpi-value text-danger">{{ multi_ticket_count }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- Order Search Bar -->
+<div class="card mb-4">
+  <div class="card-body">
+    <h5 class="card-title mb-3">Search Customer Orders</h5>
+    <form method="get" action="{% url 'dashboard' %}" class="row g-2 align-items-center">
+      <div class="col-md-8">
+        <input
+          type="text"
+          name="q"
+          value="{{ query }}"
+          class="form-control form-control-lg"
+          placeholder="Enter Customer Phone (e.g. 9876500011), Order ID (e.g. DB10231), or AWB (e.g. DL883201)"
+          autofocus
+        >
+      </div>
+      <div class="col-md-auto">
+        <button type="submit" class="btn btn-dark btn-lg">Search</button>
+        {% if query %}
+          <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary btn-lg">Clear</a>
+        {% endif %}
+      </div>
+      <div class="col-12 mt-2">
+        <span class="text-muted small me-2">Quick lookups:</span>
+        <a href="?q=9876500011" class="badge bg-light text-dark border text-decoration-none me-1">Phone: 9876500011</a>
+        <a href="?q=DB10231" class="badge bg-light text-dark border text-decoration-none me-1">Order: DB10231</a>
+        <a href="?q=DL883355" class="badge bg-light text-dark border text-decoration-none me-1">AWB: DL883355</a>
+        <a href="?q=BD772110" class="badge bg-light text-dark border text-decoration-none">AWB: BD772110</a>
+      </div>
+    </form>
+
+    {% if searched %}
+      <hr class="my-4">
+      {% if search_orders %}
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="mb-0">
+            Showing all {{ search_orders|length }} order(s) for matched customer (newest first)
+          </h6>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Created At</th>
+                <th>Status</th>
+                <th>Courier / AWB</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Flags</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in search_orders %}
+              <tr class="{% if row.is_matched %}matched-row{% endif %}">
+                <td class="fw-semibold">
+                  {{ row.order.order_id }}
+                  {% if row.is_matched %}
+                    <span class="badge bg-dark ms-1">Match</span>
+                  {% endif %}
+                </td>
+                <td>{{ row.order.customer_name }}</td>
+                <td>{{ row.order.customer_phone }}</td>
+                <td>{{ row.order.created_at|date:"Y-m-d H:i" }}</td>
+                <td>
+                  <span class="badge badge-{{ row.order.status }} text-uppercase">{{ row.order.status }}</span>
+                </td>
+                <td>
+                  {% if row.order.courier %}
+                    {{ row.order.courier }}<br><small class="text-muted">{{ row.order.awb }}</small>
+                  {% else %}
+                    <span class="text-muted">—</span>
+                  {% endif %}
+                </td>
+                <td>{{ row.order.items }}</td>
+                <td>₹{{ row.order.total }}</td>
+                <td>
+                  {% if row.is_delayed %}
+                    <span class="badge bg-warning text-dark">Delayed &gt;7d</span>
+                  {% else %}
+                    <span class="text-muted small">OK</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="alert alert-secondary mb-0">
+          No orders matched <strong>{{ query }}</strong>. Check phone number, Order ID, or AWB and try again.
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+
+<!-- Priority Flags Section -->
+<div class="row g-4 mb-4">
+  <div class="col-lg-7">
+    <div class="card h-100">
+      <div class="card-header bg-warning-subtle d-flex justify-content-between align-items-center">
+        <strong>Flag 1: Delayed Orders (Shipped &gt; 7 Days Ago, Not Delivered)</strong>
+        <span class="badge bg-warning text-dark">{{ delayed_count }}</span>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive" style="max-height: 260px;">
+          <table class="table table-sm table-striped mb-0 align-middle">
+            <thead class="table-light sticky-top">
+              <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Shipped/Created</th>
+                <th>Courier / AWB</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for o in delayed_orders|slice:":20" %}
+              <tr>
+                <td class="fw-semibold">{{ o.order_id }}</td>
+                <td>{{ o.customer_name }} <small class="text-muted">({{ o.customer_phone }})</small></td>
+                <td>{{ o.created_at|date:"Y-m-d" }}</td>
+                <td>{{ o.courier }} / {{ o.awb }}</td>
+                <td><a href="?q={{ o.order_id }}" class="btn btn-outline-dark btn-sm py-0">Inspect</a></td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="5" class="text-center text-muted py-3">No delayed orders found.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% if delayed_count > 20 %}
+          <div class="card-footer text-muted small">Showing oldest 20 of {{ delayed_count }} delayed orders.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card h-100">
+      <div class="card-header bg-danger-subtle d-flex justify-content-between align-items-center">
+        <strong>Flag 2: Customers with Multiple Open Tickets</strong>
+        <span class="badge bg-danger">{{ multi_ticket_count }}</span>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive" style="max-height: 260px;">
+          <table class="table table-sm table-striped mb-0 align-middle">
+            <thead class="table-light sticky-top">
+              <tr>
+                <th>Customer Phone</th>
+                <th>Open Tickets</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in multi_ticket_customers %}
+              <tr>
+                <td class="fw-semibold">{{ row.customer_phone }}</td>
+                <td><span class="badge bg-danger">{{ row.open_count }} open</span></td>
+                <td><a href="?q={{ row.customer_phone }}" class="btn btn-outline-dark btn-sm py-0">View Orders</a></td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="3" class="text-center text-muted py-3">No customers with multiple open tickets.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Open Tickets with Editable Suggested Replies -->
+<div class="card mb-4">
+  <div class="card-header bg-white d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">Open Support Tickets &amp; Suggested Replies</h5>
+    <span class="text-muted small">Replies are generated from the customer's latest order status and can be edited before sending.</span>
+  </div>
+  <div class="card-body">
+    <div id="ticket-toast" class="alert alert-success d-none" role="alert"></div>
+    <div class="row g-3">
+      {% for item in open_tickets %}
+      <div class="col-12 ticket-card" id="ticket-card-{{ item.ticket.ticket_id }}">
+        <div class="border rounded p-3 {% if item.has_multiple_open_tickets or item.is_delayed %}border-danger-subtle bg-light{% endif %}">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <div>
+              <span class="fw-bold">{{ item.ticket.ticket_id }}</span>
+              <span class="badge bg-secondary text-uppercase ms-1">{{ item.ticket.channel }}</span>
+              <span class="ms-2">Phone: <a href="?q={{ item.ticket.customer_phone }}" class="fw-semibold text-decoration-none">{{ item.ticket.customer_phone }}</a></span>
+              <small class="text-muted ms-2">{{ item.ticket.created_at|date:"Y-m-d H:i" }}</small>
+            </div>
+            <div class="d-flex gap-1">
+              {% if item.has_multiple_open_tickets %}
+                <span class="badge bg-danger">{{ item.open_ticket_count }} Open Tickets</span>
+              {% endif %}
+              {% if item.is_delayed %}
+                <span class="badge bg-warning text-dark">Latest Order Delayed &gt;7d</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <p class="mb-2"><strong>Customer Message:</strong> "{{ item.ticket.message }}"</p>
+
+          {% if item.latest_order %}
+            <div class="small bg-white border rounded px-2 py-1 mb-2 d-flex flex-wrap gap-3 align-items-center">
+              <span><strong>Latest Order:</strong> {{ item.latest_order.order_id }}</span>
+              <span>Status: <span class="badge badge-{{ item.latest_order.status }} text-uppercase">{{ item.latest_order.status }}</span></span>
+              <span>Items: {{ item.latest_order.items }}</span>
+              <span>Total: ₹{{ item.latest_order.total }}</span>
+              {% if item.latest_order.courier %}
+                <span>Courier: {{ item.latest_order.courier }} ({{ item.latest_order.awb }})</span>
+              {% endif %}
+            </div>
+          {% else %}
+            <div class="small text-muted mb-2">No orders found for this phone number.</div>
+          {% endif %}
+
+          <form method="post" action="{% url 'send_ticket_reply' item.ticket.ticket_id %}" class="reply-form" data-ticket-id="{{ item.ticket.ticket_id }}">
+            {% csrf_token %}
+            <label class="form-label small fw-semibold mb-1" for="reply-{{ item.ticket.ticket_id }}">Editable Suggested Reply:</label>
+            <textarea
+              id="reply-{{ item.ticket.ticket_id }}"
+              name="reply_text"
+              rows="2"
+              class="form-control mb-2"
+              required
+            >{{ item.suggested_reply }}</textarea>
+            <div class="d-flex justify-content-end">
+              <button type="submit" class="btn btn-primary btn-sm">Send Reply &amp; Mark Resolved</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center text-muted py-4">All support tickets are resolved!</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- Recently Resolved Tickets -->
+{% if closed_tickets %}
+<div class="card">
+  <div class="card-header bg-white">
+    <h6 class="mb-0">Recently Closed / Resolved Tickets</h6>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-sm mb-0 align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Ticket</th>
+            <th>Phone</th>
+            <th>Customer Message</th>
+            <th>Sent Reply</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in closed_tickets %}
+          <tr>
+            <td class="fw-semibold">{{ t.ticket_id }}</td>
+            <td>{{ t.customer_phone }}</td>
+            <td>{{ t.message }}</td>
+            <td>{{ t.reply_text|default:"Resolved in CSV" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.querySelectorAll(".reply-form").forEach((form) => {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const ticketId = form.dataset.ticketId;
+      const btn = form.querySelector("button[type='submit']");
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          headers: { "X-Requested-With": "XMLHttpRequest" },
+          body: new FormData(form),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          alert(data.error || "Failed to send reply.");
+          btn.disabled = false;
+          btn.textContent = "Send Reply & Mark Resolved";
+          return;
+        }
+        const card = document.getElementById(`ticket-card-${ticketId}`);
+        if (card) card.remove();
+
+        const counter = document.getElementById("open-ticket-counter");
+        if (counter) {
+          const val = Math.max(0, parseInt(counter.textContent || "0", 10) - 1);
+          counter.textContent = val;
+        }
+
+        const toast = document.getElementById("ticket-toast");
+        if (toast) {
+          toast.textContent = `Reply sent for ticket ${ticketId} and ticket marked resolved.`;
+          toast.classList.remove("d-none");
+        }
+      } catch (err) {
+        form.submit();
+      }
+    });
+  });
+</script>
+{% endblock %}

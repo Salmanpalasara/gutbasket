@@ -1,0 +1,3 @@
+id: kb-009
+topic: storage
+text: Keep Daily Brew Instant Coffee jars tightly sealed in a cool, dry place away from steam and moisture, and always use a dry spoon so the granules do not clump. Best consumed within 6 months of opening.
